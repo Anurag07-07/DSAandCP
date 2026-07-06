@@ -460,71 +460,71 @@
 
 // maybe i will multiply the n with 2 when after multiply i got number whivh is divisible by  6
 
-// #include <bits/stdc++.h>
-// using namespace std;
+#include <bits/stdc++.h>
+using namespace std;
 
-// #define ll long long
-// #define endl '\n'
-// #define all(x) (x).begin(), (x).end()
+#define ll long long
+#define endl '\n'
+#define all(x) (x).begin(), (x).end()
 
-// class Solution {
-// public:
-//     void solve() {
-//         long long n;
-//         cin >> n;
+class Solution {
+public:
+    void solve() {
+        long long n;
+        cin >> n;
 
-//         if (n==1){
-//           cout<<0<<endl;
-//           return;
-//         }
+        if (n==1){
+          cout<<0<<endl;
+          return;
+        }
 
-//         if (n==0)
-//         {
-//           cout<<-1<<endl;
-//           return;
-//         }
+        if (n==0)
+        {
+          cout<<-1<<endl;
+          return;
+        }
 
-//         bool flag = false;
+        bool flag = false;
 
-//         long long count = 0;
-//         while (true)
-//         {
-//           if (n<1)
-//           {
-//             break;
-//           }
+        long long count = 0;
+        while (true)
+        {
+          if (n<1)
+          {
+            break;
+          }
 
-//           if (n==1)
-//           {
-//             cout<<count<<endl;
-//             return;
-//           }
+          if (n==1)
+          {
+            cout<<count<<endl;
+            return;
+          }
 
-//           if (n%6==0)
-//           {
-//             n = n/6;
-//             count++;
-//           }else{
-//             n = n*2;
-//             count++;
-//           }
-//         }
+          if (n%6==0)
+          {
+            n = n/6;
+            count++;
+          }else{
+            n = n*2;
+            count++;
+          }
+        }
 
-//         cout<<-1<<endl;
-//     }
-// };
+        cout<<-1<<endl;
+    }
+};
 
-// int main() {
-//     ios_base::sync_with_stdio(false);
-//     cin.tie(NULL);
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
 
-//     int t;
-//     cin >> t;
+    int t;
+    cin >> t;
 
-//     Solution s;
-//     while (t--) {
-//         s.solve();
-//     }
+    Solution s;
+    while (t--) {
+        s.solve();
+    }
 
-//     return 0;
-// }
+    return 0;
+}
