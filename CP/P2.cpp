@@ -460,6 +460,76 @@
 
 // maybe i will multiply the n with 2 when after multiply i got number whivh is divisible by  6
 
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// #define ll long long
+// #define endl '\n'
+// #define all(x) (x).begin(), (x).end()
+
+// class Solution {
+// public:
+//     void solve() {
+//         long long n;
+//         cin >> n;
+
+//         if (n==1){
+//           cout<<0<<endl;
+//           return;
+//         }
+
+//         if (n==0)
+//         {
+//           cout<<-1<<endl;
+//           return;
+//         }
+
+//         bool flag = false;
+
+//         long long count = 0;
+//         while (true)
+//         {
+//           if (n<1)
+//           {
+//             break;
+//           }
+
+//           if (n==1)
+//           {
+//             cout<<count<<endl;
+//             return;
+//           }
+
+//           if (n%6==0)
+//           {
+//             n = n/6;
+//             count++;
+//           }else{
+//             n = n*2;
+//             count++;
+//           }
+//         }
+
+//         cout<<-1<<endl;
+//     }
+// };
+
+// int main() {
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+
+//     int t;
+//     cin >> t;
+
+//     Solution s;
+//     while (t--) {
+//         s.solve();
+//     }
+
+//     return 0;
+// }
+
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -467,50 +537,63 @@ using namespace std;
 #define endl '\n'
 #define all(x) (x).begin(), (x).end()
 
+// AAAACACBA
+
+// A->6
+// B->1
+// C->2
+//D ->3
+
 class Solution {
 public:
     void solve() {
-        long long n;
-        cin >> n;
+        string s;cin>>s;
+        map<char,int> mp;
+        for(int x:s)
+          mp[x]++;
 
-        if (n==1){
-          cout<<0<<endl;
-          return;
-        }
-
-        if (n==0)
-        {
-          cout<<-1<<endl;
-          return;
-        }
-
-        bool flag = false;
-
-        long long count = 0;
-        while (true)
-        {
-          if (n<1)
+         int count = 0;
+         for (auto i = mp.begin(); i != mp.end(); i++)
+         {
+          if (i->second%2==1)
           {
-            break;
-          }
-
-          if (n==1)
-          {
-            cout<<count<<endl;
-            return;
-          }
-
-          if (n%6==0)
-          {
-            n = n/6;
-            count++;
-          }else{
-            n = n*2;
             count++;
           }
-        }
+         }
+         
+         if(count>1){
+          cout<<"NO SOLUTION"<<endl;
+         }else{
+          string s1;
+          string s2;
+          for (auto i = mp.begin(); i != mp.end(); i++)
+          {
+            if (i->second%2==0)
+            {
+              while (i->second)
+              {
+                  s1.push_back(i->first);
+                  i->second--;
+                  s2.push_back(i->first);
+                  i->second--;
+              }
+            }
+          }
 
-        cout<<-1<<endl;
+          for (auto i = mp.begin(); i != mp.end(); i++)
+          {
+            if(i->second%2!=0)
+              while (i->second)
+              {
+                s1.push_back(i->first);
+                i->second--;
+              }
+          }
+          reverse(s2.begin(),s2.end());
+          string s3 = s1+s2;
+
+          cout<<s3<<endl;
+         }
     }
 };
 
@@ -518,13 +601,9 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
-    int t;
-    cin >> t;
-
     Solution s;
-    while (t--) {
         s.solve();
-    }
 
     return 0;
 }
+
