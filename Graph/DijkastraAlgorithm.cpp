@@ -112,8 +112,72 @@ void Dijkastra(int src,vector<vector<pair<int,int>>>& graph,int n){
 
   for (int i = 0; i < n; i++)
     cout<<i<<" "<<dist[i]<<"\n";
-
 }
+
+vector<int> shortestPath(int V,int m,vector<vector<int>>& graph){
+  vector<pair<int,int>> adj[V+1];
+  for(int i = 0;i<m;i++){
+    int u = graph[i][0];
+    int v = graph [i][1];
+
+    int weight = graph[i][2];
+    adj[u].push_back({v,weight});
+    adj[v].push_back({u,weight});
+  }
+
+  vector<bool> Explored(V+1,0);
+  vector<int> dist(V+1,INT_MAX);
+
+  vector<int> parent(V+1,-1);
+  priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>> q;
+  q.push({0,1});
+  dist[1] = 0;
+
+  while (!q.empty())
+  {
+    int node = q.top().second;
+    q.pop();
+    if (Explored[node])
+    {
+      continue;
+    }
+
+    Explored[node] = 1;
+    for (int i = 0; i < adj[node]; i++)
+    {
+      int  neighbour = adj[node][j].first;
+      int  weight = adj[node][j].second;
+
+      if (!Explored[neighbour]&&dist[node]+weight<dist[neighbour])
+      {
+        q.push({dist[neighbour],neighbour});
+        parent[neighbour] = node;
+      }
+      
+    }
+  }
+
+  vector<int> path;
+  if (parent[V]==-1)
+  {
+    path.push_back(-1);
+    return path;
+  }
+  
+  int dest = V;
+  while (dest!=-1)
+  {
+    path.push_back(dest);
+    dest = parent[dest];
+  }
+
+  path.push_back(dist[V]);
+  reverse(path.begin(),path.end());
+
+  return path;
+  
+}
+
 int main(int argc, char const *argv[])
 {
 
