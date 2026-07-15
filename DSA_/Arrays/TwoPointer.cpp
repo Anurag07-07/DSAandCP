@@ -1,151 +1,347 @@
-#include<bits/stdc++.h>
+
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// #define ll long long
+// #define endl '\n'
+// #define all(x) (x).begin(), (x).end()
+
+// class Solution {
+// public:
+//     void solve() {
+//         int n;
+//         cin >> n;
+
+//         vector<int> a(n);
+//         for (auto &x : a) cin >> x;
+
+//         // Brute
+//         // vector<int> even;
+//         // vector<int> odd;
+//         // for(int x:a){
+//         //     if (x%2==0)
+//         //     {
+//         //         even.push_back(x);
+//         //     }else{
+//         //         odd.push_back(x);
+//         //     }
+            
+//         // }
+//         // vector<int> ans;
+//         // for(int x:even){
+//         //     ans.push_back(x);
+//         // }
+
+//         // for(int x:odd){
+//         //     ans.push_back(x);
+//         // }
+
+//         // for(int x:ans){
+//         //     cout<<x<<" ";
+//         // }
+//         // O(3*n) O(n)
+//         // O(3*n) O(n)
+//         //Better
+//         // int i = 0;
+//         // int j = a.size()-1;
+//         // while (i<j)
+//         // {
+//         //     while(i<n && a[i]%2==0){
+//         //         i++;
+//         //     }
+//         //     while (j>=0 && a[j]%2!=0)
+//         //     {
+//         //         j--;
+//         //     }
+//         //     if(i<j){
+//         //         swap(a[i],a[j]);
+//         //     }
+//         // }
+
+//         // for(int x:a){
+//         //     cout<<x<<" ";
+//         // }
+
+//         // Time = O(n)
+//         // Space = O(1)
+
+//         // int i = 0;
+//         // int  j = n-1;
+
+//         // while (i<j)
+//         // {
+//         //     if (a[i]%2==0)
+//         //     {
+//         //         i++;
+//         //     }else if (a[i]%2==1)
+//         //     {
+//         //         j--;
+//         //     }else{
+//         //         swap(a[i],a[j]);
+//         //         i++;
+//         //         j--;
+//         //     }
+//         // }
+
+//         partition(a.begin(),a.end(),[](int x){
+//             return x%2==0;
+//         });
+
+//         for(int x:a){
+//             cout<<x<<" ";
+//         }
+        
+//     }
+// };
+
+// int main() {
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+
+//     int t;
+//     cin >> t;
+
+//     Solution s;
+//     while (t--) {
+//         s.solve();
+//     }
+
+//     return 0;
+// }
+
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// #define ll long long
+// #define endl '\n'
+// #define all(x) (x).begin(), (x).end()
+
+// class Solution {
+// public:
+//     vector<int> solve() {
+//         int n;
+//         cin >> n;
+
+//         vector<int> a(n);
+//         for (auto &x : a) cin >> x;
+
+
+//         //Brute Force
+//         //Time => O(n^2)
+//         //Space => O(1) 
+//         int target;cin>>target;
+
+//         // for (int i = 0; i < n-1; i++)
+//         // {
+//         //     for (int j = i+1; j < n; j++)
+//         //     {
+//         //         if(a[i]+a[j]==target){
+//         //             return {i+1,j+1};
+//         //         }
+//         //     }
+            
+//         // }
+
+//         // return {-1,-1};
+//         int  i = 0;
+//         int j = n-1;
+//         while (i<j)
+//         {
+//             int sum = a[i]+a[j];
+//             if (sum==target)
+//             {
+//                 return {i+1,j+1};
+//             }else if (sum>target)
+//             {
+//                 j--;
+//             }else{
+//                 i++;
+//             }
+//         }
+
+//         return {-1,-1};        
+//     }
+// };
+
+// int main() {
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+
+//     int t;
+//     cin >> t;
+
+//     Solution s;
+//     while (t--) {
+//         s.solve();
+//     }
+
+//     return 0;
+// }
+
+
+
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// #define ll long long
+// #define endl '\n'
+// #define all(x) (x).begin(), (x).end()
+
+// class Solution {
+// public:
+//     bool solve() {
+//         int n;
+//         cin >> n;
+
+//         vector<int> a(n);
+//         for (auto &x : a) cin >> x;
+
+//         // logic here
+//         // Brute 
+//         int target;cin>>target;
+//         // for (int i = 0; i < n-1; i++)
+//         // {
+//         //     for (int j = i+1; j < n; j++)
+//         //     {
+//         //         if (abs(a[i]-a[j])==target)
+//         //         {
+//         //             return true;
+//         //         }
+//         //     }
+            
+//         // }
+//         // return false;
+//         int i = 0;
+//         int j = 1;
+//         while (j<n)
+//         {
+//             int x = abs(a[j]-a[i]);
+//             if (x==target)
+//             {
+//                 return true;
+//             }else if (x<target)
+//             {
+//                 j++;
+//             }else{
+//                 i++;
+//             }
+
+//             if (i==j)
+//             {
+//                 j = i+1;
+//             }
+            
+//         }
+//     return false;        
+//     }
+// };
+
+// int main() {
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+
+//     int t;
+//     cin >> t;
+
+//     Solution s;
+//     while (t--) {
+//         s.solve();
+//     }
+
+//     return 0;
+// }
+
+// #include <bits/stdc++.h>
+// using namespace std;
+
+// #define ll long long
+// #define endl '\n'
+// #define all(x) (x).begin(), (x).end()
+
+// class Solution {
+// public:
+//     void solve() {
+//         int n;
+//         cin >> n;
+
+//         string s;cin>>s;
+//         int hash = 0;
+//         int i = 0;
+//         int maxi = INT_MIN;        
+//         while (i<n)
+//         {
+//             if (s[i]=='*')
+//             {
+//                 maxi= max(maxi,hash);
+//                 hash = 0;
+//             }else{
+//                 hash++;
+//             }
+//             i++;
+//         }
+        
+//         maxi= max(maxi,hash);
+//         if (maxi%2==0)
+//         {
+//             cout<<maxi/2<<endl;
+//         }else{
+//             cout<<(maxi+1)/2<<endl;
+//         }
+
+//     }
+// };
+
+// int main() {
+//     ios_base::sync_with_stdio(false);
+//     cin.tie(NULL);
+
+//     int t;
+//     cin >> t;
+
+//     Solution s;
+//     while (t--) {
+//         s.solve();
+//     }
+
+//     return 0;
+// }
+
+
+#include <bits/stdc++.h>
 using namespace std;
-bool LinearSearch(vector<int>& nums,int x){
-    for (int i = 0; i < nums.size(); i++)
-    {
-        if (nums[i]==x)
+
+#define ll long long
+#define endl '\n'
+#define all(x) (x).begin(), (x).end()
+
+class Solution {
+public:
+    void solve() {
+        int n;
+        cin >> n;
+
+        vector<int> a(n);
+        for (auto &x : a) cin >> x;
+        int sum = 0;
+        for (int i = 0; i < n; i++)
         {
-            return true;
+            
         }
         
     }
-    return false;
-}
+};
 
-bool BinarySearh(vector<int>& nums,int x){
-    int start = 0;
-    int n = nums.size();
-    int end = n-1;
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
 
-    while (start<=end)
-    {
-        int mid= start+(end-start)/2;
-        if (nums[mid]==x)
-        {
-            return true;
-        }else if(nums[mid]>x){
-            end = mid-1;
-        }else{
-            start = mid+1;
-        }
-        
+    int t;
+    cin >> t;
+
+    Solution s;
+    while (t--) {
+        s.solve();
     }
 
-    return false;
-    
-}
-
-
-
-int main(int argc, char const *argv[])
-{
-    // int* arr[10];
-    // int arr[]={1,2,3,4,5};
-    // int n = sizeof(arr)/sizeof(arr[0]);
-    // for(int i = 0;i<n;i++){
-    //     cout<<arr[i]<<" ";
-    // } 
-
-    // int n = 5;
-    // int* a = &n;
-    // cout<<a<<endl;
-    // cout<<*a<<endl;
-
-    // cout<<*arr<<endl;
-    // cout<<*(arr+1)<<endl;
-
-
-    //Intialize Dynamic Array
-    // int *arr = new int[5];
-    
-    // delete[] arr;
-    // vector<int>arr;
-    // for (int i = 0; i < 5; i++)
-    // {
-    //     int a;cin>>a;
-    //     arr.push_back(a);
-    // }
-    
-    // for (int i = 0; i < arr.size(); i++)
-    // {
-    //     cout<<arr[i]<<" ";
-    // }
-     
-    // vector<int> arr(5,0);
-
-    // for(int &x:arr) cin>>x;
-    // for(int x:arr) cout<<x<<" ";
-
-    // vector<int> arr{1,2,3,4,5};
-    // arr.push_back(6);
-    
-    // for(int x:arr){
-    //     cout<<x<<" ";
-    // }
-    // cout<<endl;
-    // //Front Insertion
-    // arr.resize(arr.size()+1);
-    // for (int i = arr.size()-2; i >= 0; i--)
-    // {
-    //     arr[i+1] = arr[i];
-    // }
-
-    // arr[0] = 45;
-
-    // for(int x:arr){
-    //     cout<<x<<" ";
-    // }
-
-    // vector<int> arr{1,2,3,4,5};
-    // int n = arr.size();
-    // for (int i = 1; i < n; i++)
-    // {
-    //     arr[i-1] =  arr[i];
-    // }
-    // arr.pop_back();
-    // for(int x:arr){
-    //     cout<<x<<" ";
-    // }
-    // int index = -1;
-    //  for(int i = 0;i<n;i++){
-    //     if(arr[i]==2){
-    //         index = i;
-    //         break;
-    //     }
-    //  }
-     
-    //  arr.erase(arr.begin()+index);
-    // for(int x:arr){
-    //     cout<<x<<endl;
-    // }
-
-    // vector<int> arr{1,2,3,2,4,2,5,6};
-    // int x = 2;
-    // int i = 0;
-    // for(int j = 0;j<arr.size();j++){
-    //     if(arr[j]!=x){
-    //         arr[i++] = arr[j];
-    //     }
-    // }
-
-    // arr.erase(arr.begin()+i,arr.end());
-
-    // for(int x:arr){
-    //     cout<<x<<" ";
-    // }
-
-    // int x = 2;
-    // vector<int> arr{1,2,3,4,5,8,9};
-    
-    // if (BinarySearh(arr,x))
-    // {
-    //     cout<<"YES"<<endl;
-    // }else{
-    //     cout<<"NO"<<endl;
-    // }
-    
-    
     return 0;
 }
-
-

@@ -1,1 +1,0 @@
-{"name":"Local: P1","url":"e:\\DSA\\CP\\P1.cpp","tests":[{"id":1783168509575,"input":"4\n25 4\n9 20\n1 1 10\n25 4\n12 20\n1 1 10\n100 1\n45 2\n0 4 10\n9 2\n69 2\n4 2 7\n","output":"YES\nNO\nYES\nYES\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\DSA\\CP\\P1.cpp","group":"local","local":true}
