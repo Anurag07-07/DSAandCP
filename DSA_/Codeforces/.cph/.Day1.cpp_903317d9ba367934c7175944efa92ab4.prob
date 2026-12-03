@@ -1,1 +1,0 @@
-{"name":"Local: Day1","url":"e:\\DSA\\DSA_\\Codeforces\\Day1.cpp","tests":[{"id":1783886802109,"input":"001001\n","output":"NO\n"},{"id":1783886932869,"input":"1000000001\n","output":"YES\n"},{"id":1783913171235,"input":"10000000","output":"YES"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\DSA\\DSA_\\Codeforces\\Day1.cpp","group":"local","local":true}

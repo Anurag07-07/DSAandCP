@@ -1,1 +1,0 @@
-{"name":"Local: TwoPointer","url":"e:\\DSA\\DSA_\\Arrays\\TwoPointer.cpp","tests":[{"id":1784040269772,"input":"7\n3\n1 2 3\n3\n1 1 2\n3\n10 1 1\n3\n2 2 2\n4\n1 4 2 2\n5\n8 2 8 1 8\n4\n1 1 3 5\n","output":"YES\nNO\nYES\nYES\nNO\nYES\nNO\n"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"e:\\DSA\\DSA_\\Arrays\\TwoPointer.cpp","group":"local","local":true}
